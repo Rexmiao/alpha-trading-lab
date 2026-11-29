@@ -43,6 +43,7 @@ def main() -> None:
     root = Path(__file__).resolve().parents[1] / "web"
     expected = {
         "index.html", "style.css", "main.js",
+        "favicon.svg",  # Lévy Quant tab icon (byte copy of levyquant-site/docs/assets/favicon.svg)
         "assets/training-flow.gif", "assets/training-flow-en.gif",
         "assets/poster.png", "assets/poster-en.png",
     }
