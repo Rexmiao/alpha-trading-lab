@@ -1,0 +1,75 @@
+{
+  "schema": "alpha-lab-research-index/1",
+  "project": "Alpha Trading Lab",
+  "app_url": "https://alphalab.levyquant.ai/",
+  "updated": "2026-11-29",
+  "note": "Read by the daily digest's Research section. Every entry links to a document on GitHub. Research records, not trading advice.",
+  "entries": [
+    {
+      "id": "weekend-closed-market",
+      "date": "2026-11-29",
+      "title_zh": "周末与休市读数：外部市场能否提前告诉我们美股开盘？",
+      "title_en": "Weekend & Closed-Market Readings: do outside markets anticipate the US open?",
+      "summary_zh": "周日 18:00 时 |指数永续| ≥ 0.3% 与下一开盘跳空多数同向（OKX：QQQ 13/18、SPY 12/17、DIA 14/17），但期货重开后给出同样信息；周末波动主要是周五波动的延续，没有可用规则。",
+      "summary_en": "At Sunday 18:00 an index perp move of at least 0.3% usually matched the next gap's direction (OKX: QQQ 13/18, SPY 12/17, DIA 14/17), but futures carry the same information once they reopen; weekend volatility mostly echoes Friday's, with no usable rule.",
+      "status": "candidate",
+      "url": "https://github.com/Rexmiao/alpha-trading-lab/blob/main/docs/research/WEEKEND_CLOSED_MARKET.md",
+      "page": "https://alphalab.levyquant.ai/"
+    },
+    {
+      "id": "premarket-opening-downside",
+      "date": "2026-11-27",
+      "title_zh": "QQQ／SPY／DIA 盘前大涨后的开盘半小时下探",
+      "title_en": "Opening 30-minute downside after large premarket gains in QQQ / SPY / DIA",
+      "summary_zh": "冻结 250 个交易日的事件研究：盘前涨幅超过阈值后，开盘半小时内最大下探的频率与分布。",
+      "summary_en": "Event study over 250 frozen sessions: how often and how far prices fell in the first 30 minutes after a premarket gain above a threshold.",
+      "status": "published",
+      "url": "https://github.com/Rexmiao/alpha-trading-lab/blob/main/specs/PREMARKET_OPENING_DRAWDOWN.md",
+      "page": "https://alphalab.levyquant.ai/"
+    },
+    {
+      "id": "options-structure",
+      "date": "2026-11-27",
+      "title_zh": "期权结构：做市商库存、GEX 与最大痛苦",
+      "title_en": "Options structure: dealer inventory, GEX and Max Pain",
+      "summary_zh": "先审计期权数据实际能观察到什么；做市商净库存不能由 OI 或事后价格识别，GEX 与最大痛苦只作教学计算。",
+      "summary_en": "Audits what option data can actually observe; dealer net inventory cannot be identified from open interest or later prices, so GEX and Max Pain are teaching calculations only.",
+      "status": "published",
+      "url": "https://github.com/Rexmiao/alpha-trading-lab/blob/main/docs/GEX_MODELS_RESEARCH.md",
+      "page": "https://alphalab.levyquant.ai/"
+    },
+    {
+      "id": "support-resistance",
+      "date": "2026-11-27",
+      "title_zh": "5 分钟支撑反弹、阻力突破与突破回踩",
+      "title_en": "5-minute support bounce, resistance breakout and breakout-retest",
+      "summary_zh": "以前一完整交易日高低点形成冻结区域，严格后续 K 线确认、下一可执行开盘代理成交。",
+      "summary_en": "Zones frozen from the prior complete session's high and low, confirmed by later bars and filled at the next executable open proxy.",
+      "status": "published",
+      "url": "https://github.com/Rexmiao/alpha-trading-lab/blob/main/specs/SUPPORT_RESISTANCE.md",
+      "page": "https://alphalab.levyquant.ai/"
+    },
+    {
+      "id": "beta-strategies",
+      "date": "2026-11-26",
+      "title_zh": "Beta 测量与高／低 Beta 对照",
+      "title_en": "Beta measurement and high / low Beta comparison",
+      "summary_zh": "126／252 日 Beta 测量，比较高／低 Beta、全池等权与 80%、100% SPY 无杠杆对照。",
+      "summary_en": "126/252-day Beta measurement comparing high and low Beta, equal weight, and unlevered 80% / 100% SPY controls.",
+      "status": "published",
+      "url": "https://github.com/Rexmiao/alpha-trading-lab/blob/main/docs/BETA_STRATEGIES_RESEARCH.md",
+      "page": "https://alphalab.levyquant.ai/"
+    },
+    {
+      "id": "momentum-trend",
+      "date": "2026-11-26",
+      "title_zh": "日频与 5 分钟动量／趋势",
+      "title_en": "Daily and 5-minute momentum and trend",
+      "summary_zh": "同一份数据上比较多种动量与趋势规则的信号、仓位、含成本权益与回撤。",
+      "summary_en": "Compares momentum and trend rules on the same data: signals, positions, equity after costs and drawdowns.",
+      "status": "published",
+      "url": "https://github.com/Rexmiao/alpha-trading-lab/blob/main/docs/MOMENTUM_TREND.md",
+      "page": "https://alphalab.levyquant.ai/"
+    }
+  ]
+}

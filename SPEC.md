@@ -403,4 +403,6 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 
 首页与导航由七专题改为八专题（文案、首页统计、目录卡片第二行补满4张）；导航测试由7改为8；新增`tests/test_weekend_ui.py`（资产固定哈希与仅汇总、中英文渲染、无运行按钮）。HF打包白名单与`.dockerignore`新增`weekend_ui.py`与资产；工作流已覆盖`hf_space/**`。
 
-0.13.0发布记录：用户在本机预览后确认“推送上线”。提交`cca32bb`快进推送main（父`033f2dd`），HF工作流46214867043成功，Space revision `7ac2b86`运行；远端`weekend_ui.py`、`weekend_reference.json`、`ui_theme.py`、`streamlit_app.py`逐字节与提交一致。发布前发现资产在Windows写为CRLF而Git存LF，固定哈希会与线上不符，已改为LF写出并重新固定，提交内blob哈希核对一致。公网`https://alphalab.levyquant.ai/`：英文导航显示八个专题；周末页标题、思路五步、三张发现卡片（QQQ 13/18、SPY 12/17、DIA 14/17）正常；切到Hyperliquid数据源为29个周末；提醒阈值标签页正常；切中文后标题与卡片为中文且仍停在本专题。盘前专题09:25、阈值1.25仍为QQQ 18、SPY 4、DIA 5（DIA合格236/250）。已知瑕疵：英文第一张发现卡片句末误为中文句号，本机已修，随下一次提交发布。
+0.13.0发布记录：用户在本机预览后确认“推送上线”。提交`cca32bb`快进推送main（父`033f2dd`），HF工作流46214867043成功，Space revision `7ac2b86`运行；远端`weekend_ui.py`、`weekend_reference.json`、`ui_theme.py`、`streamlit_app.py`逐字节与提交一致。发布前发现资产在Windows写为CRLF而Git存LF，固定哈希会与线上不符，已改为LF写出并重新固定，提交内blob哈希核对一致。公网`https://alphalab.levyquant.ai/`：英文导航显示八个专题；周末页标题、思路五步、三张发现卡片（QQQ 13/18、SPY 12/17、DIA 14/17）正常；切到Hyperliquid数据源为29个周末；提醒阈值标签页正常；切中文后标题与卡片为中文且仍停在本专题。盘前专题09:25、阈值1.25仍为QQQ 18、SPY 4、DIA 5（DIA合格236/250）。已知瑕疵：英文第一张发现卡片句末误为中文句号，已由提交`0b31be2`修正并上线（Space `0ed76f0`）。
+
+研究目录（2026-11-29）：用户要求每日日报加一个“研究”栏目，汇总我们全部研究报告与结果，链接指向GitHub。新增`docs/research/README.md`（中英目录）、`docs/research/index.json`（日报读取的机器可读目录，schema `alpha-lab-research-index/1`，每条含中英标题与摘要、状态、GitHub链接与应用地址）以及周末研究公开报告`docs/research/WEEKEND_CLOSED_MARKET.md`（只含汇总统计）。新增研究时在两处各加一条。日报侧的读取与栏目由日报项目实现，本仓库只提供目录。
