@@ -7,7 +7,23 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_manual_language_is_restored_on_a_new_session_without_retraining(monkeypatch):
+def test_language_storage_is_tab_only_and_new_visits_open_in_english():
+    # Cross-project rule (2026-11-29): Chinese lasts only for this tab; permanent keys are cleared.
+    from hf_space import streamlit_app
+    js = streamlit_app.LANGUAGE_PREFERENCE_JS
+    assert "sessionStorage.setItem(KEY" in js and "sessionStorage.getItem(KEY" in js
+    assert "localStorage.setItem" not in js and "localStorage.getItem" not in js
+    assert "localStorage.removeItem(KEY)" in js and "localStorage.removeItem('alpha-guide-language')" in js
+    guide = (ROOT / "web/main.js").read_text(encoding="utf-8")
+    assert "localStorage.setItem" not in guide and "sessionStorage.setItem('alpha-guide-language'" in guide
+    assert "localStorage.removeItem('alpha-guide-language')" in guide
+    app = AppTest.from_file(str(ROOT / "hf_space/streamlit_app.py"), default_timeout=30).run()
+    radio = app.radio(key="hf_language")
+    assert radio.value == "English" and radio.options == ["中", "EN"]  # 中 | EN slider
+
+
+def test_manual_language_is_restored_on_refresh_in_the_same_tab_without_retraining(monkeypatch):
+    # The browser component reports the tab's sessionStorage value; a refresh is a new Streamlit session.
     browser = {"language": "zh"}
     writes = []
 
@@ -178,7 +194,8 @@ def test_training_guide_is_a_view_of_the_lab():
     from hf_space import guide_ui
     for lang in ("en", "zh"):
         page = guide_ui.build_guide_html(lang)
-        assert f"localStorage.setItem('alpha-guide-language','{lang}')" in page
+        assert f"sessionStorage.setItem('alpha-guide-language','{lang}')" in page
+        assert "localStorage.setItem" not in page
         assert 'href="style.css"' not in page and 'src="main.js' not in page
         assert '"assets/' not in page and "`assets/" not in page
         assert guide_ui.ASSET_BASE + "poster-en.png" in page

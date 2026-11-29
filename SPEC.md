@@ -51,7 +51,7 @@ MLP当前是48及24单元的两层ReLU网络，训练目标为标准化超额收
 
 ## 结果与界面
 
-研究应用首次访问固定English，不从浏览器语言推断中文。手动语言选择仅将`en`或`zh`写入当前浏览器的`alpha-lab.uiLanguage`，刷新／重访恢复；无效值忽略，本地存储不可用时回退为首次English且当前会话仍可切换。延迟到达的偏好不得覆盖本会话已做的手动选择。偏好不含行情、研究结果、账户或凭据；恢复和切换只重绘界面，不触发训练、取数或交易。
+研究应用首次访问固定English，不从浏览器语言推断中文。语言切换为“中 | EN”滑块。按跨项目规则（2026-11-29），手动选择只将`en`或`zh`写入当前标签页的`sessionStorage`（键`alpha-lab.uiLanguage`），同一标签页刷新保持，关闭标签页或新访问一律回到English；页面加载时清除以前的永久键（localStorage中的`alpha-lab.uiLanguage`与`alpha-guide-language`），带`?lang=zh`的直达链接可打开中文但不写永久存储；无效值忽略，存储不可用时回退English且当前会话仍可切换。延迟到达的偏好不得覆盖本会话已做的手动选择。偏好不含行情、研究结果、账户或凭据；恢复和切换只重绘界面，不触发训练、取数或交易。
 
 界面展示数据质量、四组实验预测Rank IC、含成本净值及回撤、目标持仓与订单草稿。数学原理页给出标签、预测、Rank IC、DDPM、EWMA、权重及成本计算，能对应SPEC与代码。无数据时展示原因，不展示伪造收益。
 
@@ -406,3 +406,12 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 0.13.0发布记录：用户在本机预览后确认“推送上线”。提交`cca32bb`快进推送main（父`033f2dd`），HF工作流46214867043成功，Space revision `7ac2b86`运行；远端`weekend_ui.py`、`weekend_reference.json`、`ui_theme.py`、`streamlit_app.py`逐字节与提交一致。发布前发现资产在Windows写为CRLF而Git存LF，固定哈希会与线上不符，已改为LF写出并重新固定，提交内blob哈希核对一致。公网`https://alphalab.levyquant.ai/`：英文导航显示八个专题；周末页标题、思路五步、三张发现卡片（QQQ 13/18、SPY 12/17、DIA 14/17）正常；切到Hyperliquid数据源为29个周末；提醒阈值标签页正常；切中文后标题与卡片为中文且仍停在本专题。盘前专题09:25、阈值1.25仍为QQQ 18、SPY 4、DIA 5（DIA合格236/250）。已知瑕疵：英文第一张发现卡片句末误为中文句号，已由提交`0b31be2`修正并上线（Space `0ed76f0`）。
 
 研究目录（2026-11-29）：用户要求每日日报加一个“研究”栏目，汇总我们全部研究报告与结果，链接指向GitHub。新增`docs/research/README.md`（中英目录）、`docs/research/index.json`（日报读取的机器可读目录，schema `alpha-lab-research-index/1`，每条含中英标题与摘要、状态、GitHub链接与应用地址）以及周末研究公开报告`docs/research/WEEKEND_CLOSED_MARKET.md`（只含汇总统计）。新增研究时在两处各加一条。日报侧的读取与栏目由日报项目实现，本仓库只提供目录。
+
+## 0.13.1（本机，待发布）：默认英文、中文只在当前标签页，语言滑块
+
+用户2026-11-29定两条跨项目规则（`Agent-Coordinator/AGENTS.md`）：每次新访问都先显示英文，中文只在当前标签页有效（`sessionStorage`），不写`localStorage`、cookie或服务器，页面加载清除旧的永久语言键；中英文切换一律用两端标“中”“EN”的滑块。经总站会话审计转达，本仓库四处不符，已改：
+- 研究应用`hf_space/streamlit_app.py`的语言组件改用`sessionStorage`（键`alpha-lab.uiLanguage`），加载时删除localStorage中的`alpha-lab.uiLanguage`与`alpha-guide-language`；支持`?lang=zh`直达但不写永久存储。Python侧恢复逻辑不变（同一标签页刷新即新Streamlit会话，仍恢复中文）。
+- 应用内训练指南`hf_space/guide_ui.py`的前置脚本与`web/main.js`改用`sessionStorage`并清除旧键；`web/main.js?v=5`、`style.css?v=2`更新缓存版本。GitHub Pages与个人站上的独立指南同源于`web/`。
+- 语言控件：研究应用顶栏radio保留key与取值（`中文`／`English`），显示改为“中”“EN”并以CSS做成胶囊滑块，选中端填色；独立指南的“中文”文字按钮改为`role="switch"`的中｜EN滑块。
+- 本机桌面应用`app.py`默认English（开关默认开，标注“EN（关闭为中文）”），`render_math`已显式传语言。
+测试：新增语言存储只在标签页、新访问为English、选项为“中／EN”的断言；指南断言改为sessionStorage；原“新会话恢复”测试改名为同一标签页刷新恢复。UI测试74项通过。本机浏览器实测：预置旧localStorage中文键后加载为English且旧键被删；切中文后同标签页刷新仍为中文；新标签页为English；应用内指南只写sessionStorage。

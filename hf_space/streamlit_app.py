@@ -29,22 +29,28 @@ MODEL_COLORS = {"ridge": "#718096", "mlp": "#087F8C", "mlp_resample": "#C58A28",
 REPORT_KEYS = ("source", "metrics", "ic", "equity", "predictions", "weights", "lineage", "warnings")
 DEFAULT_ONLINE_SYMBOLS = "NVDA, AMD, AVGO, MU, WDC, NBIS, CRWV"
 
+# Cross-project rule (2026-11-29): every new visit opens in English. A Chinese choice lives only in
+# this tab (sessionStorage: survives refresh, gone when the tab closes); old permanent keys are removed.
+# A direct ?lang=zh link may open Chinese without writing anything permanent.
 LANGUAGE_PREFERENCE_JS = """
 export default function(component) {
     const { data, parentElement, setStateValue } = component;
     const valid = value => value === 'en' || value === 'zh';
+    const KEY = 'alpha-lab.uiLanguage';
+    try { localStorage.removeItem(KEY); localStorage.removeItem('alpha-guide-language'); } catch {}
     const selected = data && data.save;
     let language = 'en';
     if (valid(selected)) {
         language = selected;
         if (parentElement.__alphaLanguageSaved !== language) {
-            try { localStorage.setItem('alpha-lab.uiLanguage', language); } catch {}
+            try { sessionStorage.setItem(KEY, language); } catch {}
             parentElement.__alphaLanguageSaved = language;
         }
     } else {
         try {
-            const saved = localStorage.getItem('alpha-lab.uiLanguage');
+            const saved = sessionStorage.getItem(KEY);
             if (valid(saved)) language = saved;
+            else if (new URLSearchParams(location.search).get('lang') === 'zh') language = 'zh';
         } catch {}
     }
     if (parentElement.__alphaLanguageReported !== language) {

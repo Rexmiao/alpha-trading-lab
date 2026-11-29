@@ -130,6 +130,16 @@ h2,h3{letter-spacing:-.01em}
 .alpha-tagline{font-size:.78rem;line-height:1.35;opacity:.68}
 .st-key-alpha_header .stLinkButton a,.st-key-alpha_guide_open button{font-size:.82rem;min-height:2.1rem;padding:.25rem .7rem}
 .st-key-alpha_guide_frame iframe{border-radius:.9rem;border:1px solid light-dark(#DDE4EC,rgba(120,135,155,.25));background:#fff}
+/* 中 | EN language slider: a pill track whose selected end is filled (radio underneath for a11y). */
+.st-key-hf_language [role="radiogroup"]{display:inline-grid !important;grid-template-columns:1fr 1fr;gap:0 !important;
+  padding:2px;border-radius:999px;border:1px solid light-dark(#D3DCE6,#2B3A4B);background:light-dark(#F1F5F9,#16222F)}
+.st-key-hf_language [role="radiogroup"] label{margin:0 !important;padding:.32rem .8rem;min-width:2.4rem;justify-content:center;
+  border-radius:999px;cursor:pointer;transition:background-color .18s,color .18s}
+.st-key-hf_language [role="radiogroup"] label > div > div:not([data-testid="stMarkdownContainer"]){display:none}
+.st-key-hf_language [role="radiogroup"] label p{font-size:.82rem;font-weight:650;line-height:1}
+.st-key-hf_language [role="radiogroup"] label:has(input:checked){background:#0B6E75;color:#fff}
+.st-key-hf_language [role="radiogroup"] label:has(input:focus-visible){outline:2px solid #0B6E75;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.st-key-hf_language [role="radiogroup"] label{transition:none}}
 .alpha-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;
   padding:0;border-radius:.5rem;cursor:pointer;color:inherit;background:transparent;
   border:1px solid light-dark(#D3DCE6,#2B3A4B);transition:background-color .15s,border-color .15s,transform .15s}
@@ -551,7 +561,9 @@ def header(tr, on_language_change, on_open_guide=None) -> None:
                 "</div></div>", unsafe_allow_html=True)
         with controls, st.container(horizontal=True, horizontal_alignment="right",
                                     vertical_alignment="center", gap="small", key="alpha_header_controls"):
-            st.radio("Language / 语言", ("English", "中文"), key="hf_language", horizontal=True,
+            # Styled as a 中 | EN slider (cross-project rule); values stay "中文" / "English".
+            st.radio("Language / 语言", ("中文", "English"), key="hf_language", horizontal=True,
+                     format_func={"中文": "中", "English": "EN"}.__getitem__,
                      on_change=on_language_change, label_visibility="collapsed", width="content")
             theme_toggle(tr)
             if on_open_guide is not None:

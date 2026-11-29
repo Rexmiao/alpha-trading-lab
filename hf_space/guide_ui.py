@@ -28,7 +28,7 @@ html,body{background:#fff}
 """
 
 _EMBED_PRELUDE = """
-<script>try{localStorage.setItem('alpha-guide-language','__LANG__');}catch(e){}</script>
+<script>try{localStorage.removeItem('alpha-guide-language');sessionStorage.setItem('alpha-guide-language','__LANG__');}catch(e){}</script>
 """
 
 _EMBED_TAIL = """
@@ -70,9 +70,9 @@ def build_guide_html(lang: str) -> str:
     page = (folder / "index.html").read_text(encoding="utf-8")
     css = (folder / "style.css").read_text(encoding="utf-8")
     script = (folder / "main.js").read_text(encoding="utf-8")
-    page = page.replace('<link rel="stylesheet" href="style.css">',
+    page = page.replace('<link rel="stylesheet" href="style.css?v=2">',
                         f"<style>{css}\n{_EMBED_CSS}</style>")
-    page = page.replace('<script src="main.js?v=4"></script>',
+    page = page.replace('<script src="main.js?v=5"></script>',
                         _EMBED_PRELUDE.replace("__LANG__", lang)
                         + f"<script>{script}</script>" + _EMBED_TAIL)
     page = page.replace('"assets/', f'"{ASSET_BASE}')

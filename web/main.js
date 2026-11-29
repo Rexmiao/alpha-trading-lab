@@ -136,7 +136,10 @@
     }
   };
   function initialLanguage(){
-    try{const saved=localStorage.getItem('alpha-guide-language');if(saved==='zh'||saved==='en')return saved;}catch{}
+    // Every new visit opens in English; a Chinese choice lasts only for this tab (sessionStorage).
+    try{localStorage.removeItem('alpha-guide-language');localStorage.removeItem('alpha-lab.uiLanguage');}catch{}
+    try{const saved=sessionStorage.getItem('alpha-guide-language');if(saved==='zh'||saved==='en')return saved;}catch{}
+    try{if(new URLSearchParams(location.search).get('lang')==='zh')return 'zh';}catch{}
     return 'en';
   }
   let lang = initialLanguage(), stage = 0, strategy = 'cs';
@@ -237,15 +240,16 @@
     document.documentElement.lang=lang==='zh'?'zh-CN':'en';
     document.title=lang==='zh'?'Alpha Training Lab · 从数据到决策':'Alpha Training Lab · From data to decisions';
     document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;el.innerHTML=lang==='en'?english[key]:chinese[key];});
-    $('language').textContent=lang==='zh'?'English':'中文';
-    $('language').setAttribute('aria-label',lang==='zh'?'Switch to English':'Switch to Chinese');
+    $('language').dataset.lang=lang;
+    $('language').setAttribute('aria-checked',lang==='en'?'true':'false');
+    $('language').setAttribute('aria-label',lang==='zh'?'语言：中文（切换到英文）':'Language: English (switch to Chinese)');
     $('topnav').setAttribute('aria-label',lang==='zh'?'页面导航':'Page navigation');
     $('strategyChoices').setAttribute('aria-label',lang==='zh'?'选择策略示例':'Choose a strategy example');
     document.querySelector('.steps').setAttribute('aria-label',lang==='zh'?'训练阶段':'Training stages');
     document.querySelector('meta[name="description"]').content=lang==='zh'?'从日K到可检验的AI alpha：双语训练原理、动量与趋势、风险与仓位交互教学。':'From daily bars to testable AI alpha: bilingual training principles, momentum and trend, risk and sizing examples.';
     $('copyStatus').textContent='';renderStage();renderEwma();renderWeights();renderMotion();renderTrend();
   }
-  $('language').addEventListener('click',()=>{lang=lang==='zh'?'en':'zh';try{localStorage.setItem('alpha-guide-language',lang);}catch{}renderLanguage();});
+  $('language').addEventListener('click',()=>{lang=lang==='zh'?'en':'zh';try{sessionStorage.setItem('alpha-guide-language',lang);}catch{}renderLanguage();});
   $('motion').addEventListener('click',()=>{playing=!playing;renderMotion();});
   document.querySelectorAll('[data-stage]').forEach(button=>button.addEventListener('click',()=>{stage=Number(button.dataset.stage);renderStage();}));
   ['lambda','shock'].forEach(id=>$(id).addEventListener('input',renderEwma));

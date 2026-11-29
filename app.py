@@ -452,7 +452,8 @@ def main() -> None:
     st.set_page_config(page_title="Alpha Lab", page_icon="📈", layout="wide")
     st.sidebar.title("Alpha Lab")
     st.sidebar.caption("自己的策略研究工作台")
-    st.sidebar.toggle("English", value=False, key="english")
+    # Every new visit opens in English (cross-project rule 2026-11-29); the choice lives only in this session.
+    st.sidebar.toggle("EN（关闭为中文）", value=True, key="english")
     if st.sidebar.button("重新读取结果", use_container_width=True):
         st.rerun()
     report, load_error = read_json(LATEST)
