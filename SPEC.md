@@ -395,10 +395,12 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 0.12.9发布记录：提交`1b75530`快进推送main（父`8ebdc0e`），HF工作流46146715800成功，Space revision `8558593`运行；远端`ui_theme.py`、`guide_ui.py`、`streamlit_app.py`与`hf_space/guide/index.html`、`style.css`、`main.js`逐字节与提交一致。公网`https://alphalab.levyquant.ai/`：浅色系统、清空存储的新访客首访为夜间（保存Dark、菜单收起）；1280px侧栏320px、主区950px、“运行模拟”在首屏底部；1870px侧栏420px、主区1440px、右侧约10px；`?view=guide`显示训练指南（中文，动图自GitHub Pages加载，iframe自动调高），切English后标题与英文动图更新，EWMA滑块λ=0.80得2.236%，“Back to studies”去掉参数回到首页；375px指南无横向溢出。日间下盘前09:25、阈值1.25为QQQ 18、SPY 4、DIA 5（DIA合格236/250）。
 
 
-## 0.13.0（本机，待发布）：周末与休市读数研究页
+## 0.13.0（已发布）：周末与休市读数研究页
 
 用户要求把周末外部读数研究以初始版本放到Alpha Lab，重点是研究思路与方向，结果准确性其次，并明确同意公开这批派生汇总统计（2026-11-29）。新增第八个研究专题“Weekend & Closed-Market Readings／周末与休市读数”（`hf_space/weekend_ui.py`），只读冻结资产`hf_space/assets/weekend_reference.json`（约92KB，SHA256 `19f068215719a85f126b2006d4dea0dc4a927c71a94956f4749bec84f9f84e76`，打包器固定）。资产由`scripts/build_weekend_reference.py`从本机结果（`state/weekend-external/`、`state/closed-alerts/`、`state/multivenue/`）生成，只含计数、比例、秩相关、留一交叉验证误差变化与bp误差；不含价格、成交量、逐K线时间、逐周末行、本机路径或账户；生成器对路径与价格字段做拒写检查，测试另断言所有数值<1000。来源：美股moomoo 1分钟（桌面采集与官方CLI只读）；外部Hyperliquid xyz永续、OKX USDT永续、币安股票代币、Kraken Futures 1小时（公开只读接口，代码按Trading System `docs/EXTERNAL_MARKETS`对照表）；CME ES/NQ/YM 2026-12合约（CLI读取，换月前为稀薄远月）。原始数据仍只在本机。
 
 页面不运行任何计算、不取数、不接券商：研究思路五步（问题、无前视、对基准、诚实样本、交付规则或“无可用结论”）、三张主要发现卡片，以及跳空方向（OKX 2026-03起38个周末／Hyperliquid 2026-05起29个周末可切换，含CME对比）、波动幅度、回补与延续、代币与多平台、提醒阈值、局限六个标签页。主要结论：周日18:00期货重开时|指数永续|≥0.3%与下一开盘跳空同向（OKX：QQQ 13/18、SPY 12/17、DIA 14/17；同周末周五盘后价7/18、10/17、8/17）；期货重开且有成交后与永续方向相同，永续独有窗口只是期货休市的周末；周末波动主要是周五波动的延续，控制基准后仅SNDK在两源都有增量（候选，未过多重比较）；回补、代币价差为候选或无信息；多平台合成不提高精度。均为研究记录，不是交易信号，不接入执行。
 
 首页与导航由七专题改为八专题（文案、首页统计、目录卡片第二行补满4张）；导航测试由7改为8；新增`tests/test_weekend_ui.py`（资产固定哈希与仅汇总、中英文渲染、无运行按钮）。HF打包白名单与`.dockerignore`新增`weekend_ui.py`与资产；工作流已覆盖`hf_space/**`。
+
+0.13.0发布记录：用户在本机预览后确认“推送上线”。提交`cca32bb`快进推送main（父`033f2dd`），HF工作流46214867043成功，Space revision `7ac2b86`运行；远端`weekend_ui.py`、`weekend_reference.json`、`ui_theme.py`、`streamlit_app.py`逐字节与提交一致。发布前发现资产在Windows写为CRLF而Git存LF，固定哈希会与线上不符，已改为LF写出并重新固定，提交内blob哈希核对一致。公网`https://alphalab.levyquant.ai/`：英文导航显示八个专题；周末页标题、思路五步、三张发现卡片（QQQ 13/18、SPY 12/17、DIA 14/17）正常；切到Hyperliquid数据源为29个周末；提醒阈值标签页正常；切中文后标题与卡片为中文且仍停在本专题。盘前专题09:25、阈值1.25仍为QQQ 18、SPY 4、DIA 5（DIA合格236/250）。已知瑕疵：英文第一张发现卡片句末误为中文句号，本机已修，随下一次提交发布。

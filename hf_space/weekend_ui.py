@@ -110,7 +110,7 @@ def _findings(tr, ref):
             "At Sunday 18:00, when futures reopen, an index perp move of at least 0.3% from the Friday close usually matched the next open's gap direction:")
          + " " + ", ".join(f"{s} {_ratio(v['gap_sign_agree_ge03'], v['gap_sign_n_ge03'])}" for s, v in c.items())
          + tr("（OKX，3 月起）。同样这些周末，只看周五盘后价：", " (OKX, from March). On the same weekends the Friday after-hours price alone gave: ")
-         + ", ".join(f"{s} {_ratio(v['gap_usext_agree_ge03'], v['gap_sign_n_ge03'])}" for s, v in c.items()) + "。"),
+         + ", ".join(f"{s} {_ratio(v['gap_usext_agree_ge03'], v['gap_sign_n_ge03'])}" for s, v in c.items()) + tr("。", ".")),
         (tr("期货重开后没有优势", "No edge after futures reopen"),
          tr("CME 期货重开、有成交之后，与指数永续方向完全相同。永续独有的窗口只是期货休市的周末（周五 17:00 至周日 18:00）；周日 20:00 美股夜盘开盘后，美股自身价格也给出同样信息。",
             "Once CME futures reopen and trade, they point the same way as index perps. The perps' unique window is the futures-closed weekend (Friday 17:00 to Sunday 18:00); after the US overnight session opens at 20:00 Sunday, the US tape carries the same information.")),
