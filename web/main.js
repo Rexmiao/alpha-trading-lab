@@ -241,7 +241,7 @@
     document.title=lang==='zh'?'Alpha Training Lab · 从数据到决策':'Alpha Training Lab · From data to decisions';
     document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;el.innerHTML=lang==='en'?english[key]:chinese[key];});
     $('language').dataset.lang=lang;
-    $('language').setAttribute('aria-checked',lang==='en'?'true':'false');
+    $('language').setAttribute('aria-checked',lang==='zh'?'true':'false');  // checked = Chinese, as on the hub
     $('language').setAttribute('aria-label',lang==='zh'?'语言：中文（切换到英文）':'Language: English (switch to Chinese)');
     $('topnav').setAttribute('aria-label',lang==='zh'?'页面导航':'Page navigation');
     $('strategyChoices').setAttribute('aria-label',lang==='zh'?'选择策略示例':'Choose a strategy example');

@@ -418,6 +418,12 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 
 0.13.1发布记录：用户确认“推送上线”。提交`5d80bef`快进推送main（父`329d33e`），HF工作流46231383239与Pages工作流46231383236成功，Space revision `88f6560`运行；远端`streamlit_app.py`、`guide_ui.py`、`ui_theme.py`、`hf_space/guide/main.js`逐字节与提交一致，Pages的`main.js?v=5`已为sessionStorage版本。公网`https://alphalab.levyquant.ai/`：预置旧localStorage中文键后加载为English且两个旧键被删；顶栏为“中／EN”滑块；切中文后同标签页刷新仍为中文（只写sessionStorage）；新标签页为English。独立指南（`rexy.levyquant.ai/alpha-trading-lab/`）首访English、显示中｜EN滑块，切换后为中文且只写sessionStorage。发现滑块在窄顶栏被压缩（字体简写含`inherit`整条失效且可收缩），已改为分写字体并`flex-shrink:0`、`style.css?v=3`，随下一次提交发布。
 
-## 0.13.2（本机，待发布）：Lévy Quant 标签页图标
+## 0.13.2（已发布）：Lévy Quant 标签页图标
 
 用户2026-11-29定跨项目规则（`Agent-Coordinator/AGENTS.md`“标签页图标统一用 Lévy Quant 图标”），经总站会话转达：线上实验室用的是Streamlit默认图标。改为按字节复制`levyquant-site/docs/assets/favicon.svg`（SHA256 `427fa90b…060b1a21`，550字节，深蓝圆角底、薄荷绿路径、橙色跳跃点）到`hf_space/assets/favicon.svg`与`web/favicon.svg`，不重画。Streamlit的`page_icon`直接接受本地SVG文件并内联为`data:image/svg+xml`，因此无需渲染PNG（Space打包器也只收文本）；研究应用与本机桌面应用`app.py`都改用它。独立训练指南`web/index.html`显式`<link rel="icon" href="favicon.svg" type="image/svg+xml">`；应用内嵌入时去掉该链接（iframe内相对路径会404，标签页图标由实验室页面提供）。打包白名单与`.dockerignore`新增该SVG；测试断言两份副本与源文件哈希一致。本机实测标签页图标为该SVG（解码550字节，含三种颜色）。同一提交带上0.13.1的滑块样式修正。
+
+0.13.2发布记录：用户确认“推送上线”。提交`2a70d61`（父`5d80bef`），HF工作流46233461152成功、Space `9763d8a`运行，远端`favicon.svg`哈希与源文件一致；Pages工作流首次失败（`scripts/validate_public_site.py`的公开文件白名单不含`favicon.svg`），补提交`1ad1100`加入白名单后Pages工作流46233566703成功。公网：`alphalab.levyquant.ai`标签页图标为该SVG（解码550字节）；`rexy.levyquant.ai/alpha-trading-lab/`含`<link rel="icon" href="favicon.svg">`，`favicon.svg`哈希一致，中｜EN滑块恢复正常尺寸（86×34px）。
+
+## 0.13.3（本机，待发布）：语言滑块 EN 在左
+
+用户在总站会话要求“把 Alpha Lab 的滑块也改成 EN 在左”，与总站及其他站点一致。研究应用顶栏radio选项顺序改为`English`、`中文`（显示EN、中），取值与key不变；独立指南滑块改为EN在左、中在右，`role="switch"`的`aria-checked="true"`表示中文（与总站相同），滑块英文时在左、中文时滑到右；`style.css?v=4`、`main.js?v=6`。默认英文、中文只存sessionStorage、`?lang=zh`不写永久存储等规则不变。测试断言选项为“EN、中”；公开站点校验通过；本机首访EN在左且选中。

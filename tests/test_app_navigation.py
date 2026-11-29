@@ -19,7 +19,7 @@ def test_language_storage_is_tab_only_and_new_visits_open_in_english():
     assert "localStorage.removeItem('alpha-guide-language')" in guide
     app = AppTest.from_file(str(ROOT / "hf_space/streamlit_app.py"), default_timeout=30).run()
     radio = app.radio(key="hf_language")
-    assert radio.value == "English" and radio.options == ["中", "EN"]  # 中 | EN slider
+    assert radio.value == "English" and radio.options == ["EN", "中"]  # EN | 中 slider, EN on the left
 
 
 def test_manual_language_is_restored_on_refresh_in_the_same_tab_without_retraining(monkeypatch):

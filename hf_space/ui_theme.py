@@ -561,8 +561,8 @@ def header(tr, on_language_change, on_open_guide=None) -> None:
                 "</div></div>", unsafe_allow_html=True)
         with controls, st.container(horizontal=True, horizontal_alignment="right",
                                     vertical_alignment="center", gap="small", key="alpha_header_controls"):
-            # Styled as a 中 | EN slider (cross-project rule); values stay "中文" / "English".
-            st.radio("Language / 语言", ("中文", "English"), key="hf_language", horizontal=True,
+            # Styled as an EN | 中 slider, EN on the left like the other Lévy Quant sites; values stay "English" / "中文".
+            st.radio("Language / 语言", ("English", "中文"), key="hf_language", horizontal=True,
                      format_func={"中文": "中", "English": "EN"}.__getitem__,
                      on_change=on_language_change, label_visibility="collapsed", width="content")
             theme_toggle(tr)
