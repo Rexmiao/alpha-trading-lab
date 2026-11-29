@@ -69,7 +69,7 @@ pandas and PyArrow table conversion before publishing the image.
   exchange samples and derived contract flows are not part of this public
   package. The page offers a fictional initial-inventory sensitivity example,
   with no calibrated MM probabilities or inferred real positions.
-- Language selection and all seven study links appear above the main content;
+- Language selection and all eight study links appear above the main content;
   data and execution parameters stay in the collapsible sidebar, with less-used
   settings grouped under Advanced settings. Language changes retain report bytes.
 - Measure daily market Beta with a predeclared 126- or 252-return OLS window.

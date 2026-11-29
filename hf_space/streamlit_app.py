@@ -350,6 +350,10 @@ def main() -> None:
                          on_change=remember_study, horizontal=True)
     if study not in ui.STUDY_ORDER:
         study = st.session_state[memory]
+    if study == "weekend":
+        from hf_space.weekend_ui import render_weekend_page
+        render_weekend_page(tr)
+        return
     if study == "premarket":
         from hf_space.premarket_ui import render_premarket_page
         render_premarket_page(tr)
@@ -379,7 +383,7 @@ def main() -> None:
         st.subheader(tr("选择研究专题", "Choose a Study"))
         ui.catalog(tr)
     else:
-        with st.expander(tr("全部七个研究专题", "All Seven Research Studies")):
+        with st.expander(tr("全部八个研究专题", "All Eight Research Studies")):
             ui.catalog(tr)
     st.divider()
     st.markdown("<div class='alpha-eyebrow'>01 · " + tr(*ui.STUDIES["ai"]["group"]) + "</div>", unsafe_allow_html=True)

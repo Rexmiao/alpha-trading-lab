@@ -71,7 +71,7 @@ def test_language_and_study_navigation_are_in_main_and_preserve_page():
     assert {"hf_language", "hf_study"} <= {item.key for item in app.main.radio}
     assert app.radio(key="hf_language").value == "English"
     assert app.title[0].value == "Alpha Trading Research Lab"
-    assert len(app.radio(key="hf_study").options) == 7
+    assert len(app.radio(key="hf_study").options) == 8
     app.radio(key="hf_language").set_value("中文").run()
     assert "支撑与阻力策略" in app.radio(key="hf_study").options
     app.radio(key="hf_study").set_value("beta").run()

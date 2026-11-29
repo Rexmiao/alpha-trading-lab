@@ -17,7 +17,7 @@ APP_URL = "https://alphalab.levyquant.ai/"
 PROJECT_URL = "https://huggingface.co/spaces/Rexymiao/alpha-trading-lab"
 HUB_URL = "https://levyquant.ai/"
 AI_ANCHOR = "ai-study"
-STUDY_ORDER = ("ai", "strategies", "intraday", "beta", "sr", "options", "premarket")
+STUDY_ORDER = ("ai", "strategies", "intraday", "beta", "sr", "options", "premarket", "weekend")
 
 # Badge kinds: real (observed history), frozen (frozen derived reference),
 # visitor (visitor-supplied file), teaching (synthetic / TOY), info (neutral).
@@ -87,6 +87,15 @@ STUDIES = {
                     "For QQQ, SPY and DIA: after a premarket gain above your threshold, how many events occurred and how far did prices fall in the first 30 minutes?"),
         "badges": (("frozen", "冻结 moomoo 1 分钟派生统计", "Frozen moomoo 1-minute derived stats"),
                    ("info", "250 个交易日 · 非实时", "250 sessions · not live")),
+        "sidebar": False,
+    },
+    "weekend": {
+        "label": ("周末与休市读数", "Weekend & Closed-Market Readings"),
+        "group": ("跨市场 · 休市期", "Cross-market · closed hours"),
+        "summary": ("美股休市时，永续合约、股票代币与股指期货能否提前告诉我们下一次开盘？与周五收盘、期货和美股夜盘基准对比。",
+                    "While US stocks are closed, can perps, stock tokens and index futures anticipate the next open? Compared against the Friday close, futures and the US overnight tape."),
+        "badges": (("frozen", "冻结汇总统计", "Frozen aggregate statistics"),
+                   ("info", "约 38 个周末 · 研究记录", "About 38 weekends · research record")),
         "sidebar": False,
     },
 }
@@ -380,10 +389,10 @@ def hero(tr, title: str) -> None:
                         + "</div>", unsafe_allow_html=True)
             st.title(title)
             st.markdown("<div class='alpha-lede'>" + escape(tr(
-                "七个独立研究专题：日频 AI Alpha、日频与 5 分钟动量／趋势、Beta、支撑／阻力、期权结构，以及盘前涨幅后的开盘下探。每个专题都标明数据来源、样本与限制；只有点击运行才会计算。",
-                "Seven independent studies: daily AI alpha, daily and 5-minute momentum and trend, Beta, support and resistance, options structure, and opening downside after premarket gains. Every study labels its data source, sample and limits, and computes only when you click Run."))
+                "八个独立研究专题：日频 AI Alpha、日频与 5 分钟动量／趋势、Beta、支撑／阻力、期权结构、盘前涨幅后的开盘下探，以及周末休市期的外部市场读数。每个专题都标明数据来源、样本与限制；需要计算的专题只有点击运行才会计算。",
+                "Eight independent studies: daily AI alpha, daily and 5-minute momentum and trend, Beta, support and resistance, options structure, opening downside after premarket gains, and outside-market readings while US stocks are closed. Every study labels its data source, sample and limits; studies that compute do so only when you click Run."))
                 + "</div>", unsafe_allow_html=True)
-            stats = ((7, tr("个研究专题", "research studies")),
+            stats = ((8, tr("个研究专题", "research studies")),
                      (250, tr("个冻结盘前交易日", "frozen premarket sessions")),
                      (0, tr("个券商连接", "brokerage connections")))
             st.markdown("<div class='alpha-hero-stats'>" + "".join(
@@ -538,7 +547,7 @@ def header(tr, on_language_change, on_open_guide=None) -> None:
             st.markdown(
                 "<div class='alpha-brand'>" + _LOGO + "<div>"
                 "<div class='alpha-wordmark'>Alpha Trading <span>Lab</span></div>"
-                f"<div class='alpha-tagline'>{escape(tr('量化研究工作台 · 七个研究专题 · 仅研究与模拟，不连接券商', 'Quant research workbench · seven studies · research and simulation only, no brokerage'))}</div>"
+                f"<div class='alpha-tagline'>{escape(tr('量化研究工作台 · 八个研究专题 · 仅研究与模拟，不连接券商', 'Quant research workbench · eight studies · research and simulation only, no brokerage'))}</div>"
                 "</div></div>", unsafe_allow_html=True)
         with controls, st.container(horizontal=True, horizontal_alignment="right",
                                     vertical_alignment="center", gap="small", key="alpha_header_controls"):
@@ -561,7 +570,7 @@ def _open_study(study: str) -> None:
 
 
 def catalog(tr) -> None:
-    """Seven study cards; buttons only navigate, they never compute or fetch."""
+    """Eight study cards; buttons only navigate, they never compute or fetch."""
     with st.container(key="alpha_catalog"):
         for row in (STUDY_ORDER[:4], STUDY_ORDER[4:]):
             columns = st.columns(4)
