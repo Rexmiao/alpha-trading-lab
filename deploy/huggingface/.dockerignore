@@ -16,6 +16,7 @@
 !MANIFEST.json
 !README.md
 !hf_space/__init__.py
+!hf_space/assets/favicon.svg
 !hf_space/assets/premarket_reference_365.json
 !hf_space/assets/weekend_reference.json
 !hf_space/beta.py

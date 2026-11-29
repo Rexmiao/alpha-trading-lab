@@ -328,7 +328,9 @@ def _close_guide() -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Alpha Trading Lab", page_icon="📈", layout="wide")
+    # Lévy Quant tab icon (byte copy of levyquant-site/docs/assets/favicon.svg); Streamlit inlines the SVG.
+    st.set_page_config(page_title="Alpha Trading Lab", page_icon=str(Path(__file__).resolve().parent / "assets" / "favicon.svg"),
+                       layout="wide")
     ui.inject_styles()
     _restore_language_preference()
     ui.header(tr, _remember_language_preference, _open_guide)

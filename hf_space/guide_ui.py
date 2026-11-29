@@ -70,7 +70,9 @@ def build_guide_html(lang: str) -> str:
     page = (folder / "index.html").read_text(encoding="utf-8")
     css = (folder / "style.css").read_text(encoding="utf-8")
     script = (folder / "main.js").read_text(encoding="utf-8")
-    page = page.replace('<link rel="stylesheet" href="style.css?v=2">',
+    # The lab page already carries the tab icon; a relative icon link inside the iframe would 404.
+    page = page.replace('<link rel="icon" href="favicon.svg" type="image/svg+xml">', "")
+    page = page.replace('<link rel="stylesheet" href="style.css?v=3">',
                         f"<style>{css}\n{_EMBED_CSS}</style>")
     page = page.replace('<script src="main.js?v=5"></script>',
                         _EMBED_PRELUDE.replace("__LANG__", lang)

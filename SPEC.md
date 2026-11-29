@@ -407,7 +407,7 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 
 研究目录（2026-11-29）：用户要求每日日报加一个“研究”栏目，汇总我们全部研究报告与结果，链接指向GitHub。新增`docs/research/README.md`（中英目录）、`docs/research/index.json`（日报读取的机器可读目录，schema `alpha-lab-research-index/1`，每条含中英标题与摘要、状态、GitHub链接与应用地址）以及周末研究公开报告`docs/research/WEEKEND_CLOSED_MARKET.md`（只含汇总统计）。新增研究时在两处各加一条。日报侧的读取与栏目由日报项目实现，本仓库只提供目录。
 
-## 0.13.1（本机，待发布）：默认英文、中文只在当前标签页，语言滑块
+## 0.13.1（已发布）：默认英文、中文只在当前标签页，语言滑块
 
 用户2026-11-29定两条跨项目规则（`Agent-Coordinator/AGENTS.md`）：每次新访问都先显示英文，中文只在当前标签页有效（`sessionStorage`），不写`localStorage`、cookie或服务器，页面加载清除旧的永久语言键；中英文切换一律用两端标“中”“EN”的滑块。经总站会话审计转达，本仓库四处不符，已改：
 - 研究应用`hf_space/streamlit_app.py`的语言组件改用`sessionStorage`（键`alpha-lab.uiLanguage`），加载时删除localStorage中的`alpha-lab.uiLanguage`与`alpha-guide-language`；支持`?lang=zh`直达但不写永久存储。Python侧恢复逻辑不变（同一标签页刷新即新Streamlit会话，仍恢复中文）。
@@ -415,3 +415,9 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 - 语言控件：研究应用顶栏radio保留key与取值（`中文`／`English`），显示改为“中”“EN”并以CSS做成胶囊滑块，选中端填色；独立指南的“中文”文字按钮改为`role="switch"`的中｜EN滑块。
 - 本机桌面应用`app.py`默认English（开关默认开，标注“EN（关闭为中文）”），`render_math`已显式传语言。
 测试：新增语言存储只在标签页、新访问为English、选项为“中／EN”的断言；指南断言改为sessionStorage；原“新会话恢复”测试改名为同一标签页刷新恢复。UI测试74项通过。本机浏览器实测：预置旧localStorage中文键后加载为English且旧键被删；切中文后同标签页刷新仍为中文；新标签页为English；应用内指南只写sessionStorage。
+
+0.13.1发布记录：用户确认“推送上线”。提交`5d80bef`快进推送main（父`329d33e`），HF工作流46231383239与Pages工作流46231383236成功，Space revision `88f6560`运行；远端`streamlit_app.py`、`guide_ui.py`、`ui_theme.py`、`hf_space/guide/main.js`逐字节与提交一致，Pages的`main.js?v=5`已为sessionStorage版本。公网`https://alphalab.levyquant.ai/`：预置旧localStorage中文键后加载为English且两个旧键被删；顶栏为“中／EN”滑块；切中文后同标签页刷新仍为中文（只写sessionStorage）；新标签页为English。独立指南（`rexy.levyquant.ai/alpha-trading-lab/`）首访English、显示中｜EN滑块，切换后为中文且只写sessionStorage。发现滑块在窄顶栏被压缩（字体简写含`inherit`整条失效且可收缩），已改为分写字体并`flex-shrink:0`、`style.css?v=3`，随下一次提交发布。
+
+## 0.13.2（本机，待发布）：Lévy Quant 标签页图标
+
+用户2026-11-29定跨项目规则（`Agent-Coordinator/AGENTS.md`“标签页图标统一用 Lévy Quant 图标”），经总站会话转达：线上实验室用的是Streamlit默认图标。改为按字节复制`levyquant-site/docs/assets/favicon.svg`（SHA256 `427fa90b…060b1a21`，550字节，深蓝圆角底、薄荷绿路径、橙色跳跃点）到`hf_space/assets/favicon.svg`与`web/favicon.svg`，不重画。Streamlit的`page_icon`直接接受本地SVG文件并内联为`data:image/svg+xml`，因此无需渲染PNG（Space打包器也只收文本）；研究应用与本机桌面应用`app.py`都改用它。独立训练指南`web/index.html`显式`<link rel="icon" href="favicon.svg" type="image/svg+xml">`；应用内嵌入时去掉该链接（iframe内相对路径会404，标签页图标由实验室页面提供）。打包白名单与`.dockerignore`新增该SVG；测试断言两份副本与源文件哈希一致。本机实测标签页图标为该SVG（解码550字节，含三种颜色）。同一提交带上0.13.1的滑块样式修正。

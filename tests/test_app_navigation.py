@@ -190,6 +190,18 @@ def test_standalone_app_and_hugging_face_project_have_separate_entries():
     assert links["Lévy Quant 主站"] == "https://levyquant.ai/"
 
 
+def test_tab_icon_is_the_levy_quant_icon():
+    # Cross-project rule (2026-11-29): byte copy of levyquant-site/docs/assets/favicon.svg everywhere.
+    import hashlib
+    expected = "427fa90bb76d09b06b7494d0d3b91236c3467fe798c3dc759426d4db060b1a21"
+    for path in ("hf_space/assets/favicon.svg", "web/favicon.svg"):
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == expected
+    assert '<link rel="icon" href="favicon.svg" type="image/svg+xml">' in (ROOT / "web/index.html").read_text(encoding="utf-8")
+    assert 'assets" / "favicon.svg"' in (ROOT / "hf_space/streamlit_app.py").read_text(encoding="utf-8")
+    from hf_space import guide_ui
+    assert 'rel="icon"' not in guide_ui.build_guide_html("en")
+
+
 def test_training_guide_is_a_view_of_the_lab():
     from hf_space import guide_ui
     for lang in ("en", "zh"):

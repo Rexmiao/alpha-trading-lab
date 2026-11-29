@@ -449,7 +449,8 @@ def decision_page(report: dict[str, Any]) -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Alpha Lab", page_icon="📈", layout="wide")
+    st.set_page_config(page_title="Alpha Lab", page_icon=str(Path(__file__).resolve().parent / "hf_space" / "assets" / "favicon.svg"),
+                       layout="wide")  # Lévy Quant tab icon
     st.sidebar.title("Alpha Lab")
     st.sidebar.caption("自己的策略研究工作台")
     # Every new visit opens in English (cross-project rule 2026-11-29); the choice lives only in this session.

@@ -62,6 +62,8 @@ SOURCES = (
     ("hf_space/premarket_ui.py", "hf_space/premarket_ui.py"),
     (PUBLIC_PREMARKET_REFERENCE, PUBLIC_PREMARKET_REFERENCE),
     ("hf_space/weekend_ui.py", "hf_space/weekend_ui.py"),
+    # Lévy Quant tab icon: byte copy of levyquant-site/docs/assets/favicon.svg (text SVG).
+    ("hf_space/assets/favicon.svg", "hf_space/assets/favicon.svg"),
     (PUBLIC_WEEKEND_REFERENCE, PUBLIC_WEEKEND_REFERENCE),
     ("hf_space/ui_theme.py", "hf_space/ui_theme.py"),
     ("hf_space/streamlit_app.py", "hf_space/streamlit_app.py"),
