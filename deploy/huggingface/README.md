@@ -13,7 +13,12 @@ short_description: Bilingual, bounded AI alpha learning simulations
 # Alpha Lab Simulator
 
 [Launch Research Lab](https://alphalab.levyquant.ai/) ·
-[Hugging Face project](https://huggingface.co/spaces/Rexymiao/alpha-trading-lab)
+[Hugging Face project](https://huggingface.co/spaces/Rexymiao/alpha-trading-lab) ·
+[Research index](https://github.com/Rexmiao/alpha-trading-lab/blob/main/docs/research/README.md)
+
+Related: [Research Desk](https://research.levyquant.ai/) ·
+[Equity Research](https://github.com/Rexmiao/equity-research) ·
+[Lévy Quant research section](https://levyquant.ai/#invest)
 
 These are two entrypoints to the same application. The standalone app URL opens
 the research interface directly; the project page also provides Files and the
