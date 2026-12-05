@@ -8,6 +8,7 @@ Entry point for all studies. The daily digest's Research section reads [`index.j
 
 | 日期 | 研究 | 状态 |
 |---|---|---|
+| 2026-12-05 | [分型与 EMA 回调回测 · Fractal & EMA pullback backtest](FRACTAL_EMA_BACKTEST.md) | 已发布 |
 | 2026-11-29 | [周末与休市读数 · Weekend & Closed-Market Readings](WEEKEND_CLOSED_MARKET.md) | 候选规则 |
 | 2026-11-27 | [盘前大涨后的开盘下探 · Opening downside after premarket gains](../../specs/PREMARKET_OPENING_DRAWDOWN.md) | 已发布 |
 | 2026-11-27 | [期权结构：做市商库存、GEX 与最大痛苦 · Options structure](../GEX_MODELS_RESEARCH.md) | 已发布 |

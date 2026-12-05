@@ -2,9 +2,20 @@
   "schema": "alpha-lab-research-index/1",
   "project": "Alpha Trading Lab",
   "app_url": "https://alphalab.levyquant.ai/",
-  "updated": "2026-11-29",
+  "updated": "2026-12-05",
   "note": "Read by the daily digest's Research section. Every entry links to a document on GitHub. Research records, not trading advice.",
   "entries": [
+    {
+      "id": "fractal-ema-backtest",
+      "date": "2026-12-05",
+      "title_zh": "分型与 EMA 回调：一年 5 分钟回测",
+      "title_en": "Fractal & EMA pullback: a one-year 5-minute backtest",
+      "summary_zh": "三根 K 线分型加 EMA20/50/100 回调的入场规则，在六只标的上比较四个盈亏比。扣除成本后五只亏损，唯一盈利的 MU 当年自身上涨 216%；仓位只等比例缩放收益与回撤，没有发现可用优势。",
+      "summary_en": "A three-bar fractal entry with EMA20/50/100 pullbacks, tested on six symbols at four reward multiples. After costs five symbols lost; the one winner, MU, itself rose 216% that year. Position size scales return and drawdown together, and no usable edge was found.",
+      "status": "published",
+      "url": "https://github.com/Rexmiao/alpha-trading-lab/blob/main/docs/research/FRACTAL_EMA_BACKTEST.md",
+      "page": "https://alphalab.levyquant.ai/"
+    },
     {
       "id": "weekend-closed-market",
       "date": "2026-11-29",

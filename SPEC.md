@@ -445,3 +445,5 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 本机验证（`state/space-venv`，Streamlit 1.67.0）：新增4项测试与导航、打包、周末页共21项通过；其余界面测试54项通过，`test_intraday_ui.py::test_snapshot_not_configured_is_friendly_and_cannot_train_or_fall_back`为既有失败（见0.12.1记录），`test_space_engine.py`一项为既有夹具错误。本机浏览器：九个入口、主要发现、账户视图下六张小图与指标表正常。
 
 0.14.0发布记录（2026-12-05）：按用户“把这个回测也放在Alpha Lab里面”的要求发布。提交`24a4dd3`以`9c2c723`为父提交快进推送main（只含本增量13个文件；`SPEC.md`同时带上此前未推送的0.13.3发布记录），HF工作流47574891593成功，Space revision `e1223d5`运行；远端`fractal_ema_reference.json`的SHA256与本机一致。公网`https://alphalab.levyquant.ai/`：首屏为九个专题、统计显示9；导航第九项打开本专题，标题与三张发现卡片正常（只做多含成本6/24、不计成本11、多空含成本3；19/24最佳仓位为0%）；切到账户视图后出现仓位输入框，六张小图共24条曲线和指标表正常，无报错。本次未在公网重验其他八个专题的既有验收基准与中文切换（中文渲染由测试覆盖）。本机打包器在Dropbox目录下报`Source changed while reading: LICENSE`，未生成本机发布包；线上打包由工作流在Linux上完成。
+
+研究目录（2026-12-05）：用户确认“加进研究目录”。新增公开报告`docs/research/FRACTAL_EMA_BACKTEST.md`（只含派生统计），并在`docs/research/README.md`与`docs/research/index.json`各加一条（`id`为`fractal-ema-backtest`，状态`published`）。日报“研究”栏下次运行时会读到这一条。
