@@ -32,6 +32,11 @@ PUBLIC_PREMARKET_SHA256 = "1b93af7a00e7c241ca9e2c76a9ae6234475c77c12170ba2d2ca08
 # 2026-11-29. Built by scripts/build_weekend_reference.py; a rebuild needs a new audit and pin.
 PUBLIC_WEEKEND_REFERENCE = "hf_space/assets/weekend_reference.json"
 PUBLIC_WEEKEND_SHA256 = "19f068215719a85f126b2006d4dea0dc4a927c71a94956f4749bec84f9f84e76"
+# Fractal + EMA pullback backtest reference (per-trade derived values only: stop distance as a percent,
+# result in R, percent return per trading day held), requested for Alpha Lab by the user on 2026-12-05.
+# Built by scripts/build_fractal_ema_reference.py; a rebuild needs a new audit and pin.
+PUBLIC_FRACTAL_EMA_REFERENCE = "hf_space/assets/fractal_ema_reference.json"
+PUBLIC_FRACTAL_EMA_SHA256 = "5a3b0c937f996f25bbd3ab5c92b349f519af4d03700610a8e05f5a8f35c54377"
 # Shared UI theme and server limits; Streamlit reads it from the working directory.
 STREAMLIT_CONFIG = ".streamlit/config.toml"
 STREAMLIT_CONFIG_TABLES = frozenset({"server", "browser", "theme"})
@@ -65,6 +70,9 @@ SOURCES = (
     # Lévy Quant tab icon: byte copy of levyquant-site/docs/assets/favicon.svg (text SVG).
     ("hf_space/assets/favicon.svg", "hf_space/assets/favicon.svg"),
     (PUBLIC_WEEKEND_REFERENCE, PUBLIC_WEEKEND_REFERENCE),
+    ("hf_space/fractal_ema.py", "hf_space/fractal_ema.py"),
+    ("hf_space/fractal_ema_ui.py", "hf_space/fractal_ema_ui.py"),
+    (PUBLIC_FRACTAL_EMA_REFERENCE, PUBLIC_FRACTAL_EMA_REFERENCE),
     ("hf_space/ui_theme.py", "hf_space/ui_theme.py"),
     ("hf_space/streamlit_app.py", "hf_space/streamlit_app.py"),
     ("hf_space/guide_ui.py", "hf_space/guide_ui.py"),
@@ -168,6 +176,15 @@ def _validate_text(relative: str, contents: bytes) -> None:
             raise PackagingError("The public weekend research summary must be valid JSON.") from None
         if not isinstance(reference, dict) or reference.get("kind") != "weekend_closed_market_research_summary":
             raise PackagingError("Unexpected public weekend research schema.")
+    if relative == PUBLIC_FRACTAL_EMA_REFERENCE:
+        if len(contents) > 1_000_000 or sha256(contents) != PUBLIC_FRACTAL_EMA_SHA256:
+            raise PackagingError("The public fractal EMA backtest reference differs from its audited hash.")
+        try:
+            reference = json.loads(text)
+        except (ValueError, TypeError):
+            raise PackagingError("The public fractal EMA backtest reference must be valid JSON.") from None
+        if not isinstance(reference, dict) or reference.get("kind") != "fractal_ema_backtest_reference":
+            raise PackagingError("Unexpected public fractal EMA backtest schema.")
     if relative == STREAMLIT_CONFIG:
         try:
             config = tomllib.loads(text)

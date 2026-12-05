@@ -74,9 +74,16 @@ pandas and PyArrow table conversion before publishing the image.
   exchange samples and derived contract flows are not part of this public
   package. The page offers a fictional initial-inventory sensitivity example,
   with no calibrated MM probabilities or inferred real positions.
-- Language selection and all eight study links appear above the main content;
+- Language selection and all nine study links appear above the main content;
   data and execution parameters stay in the collapsible sidebar, with less-used
   settings grouped under Advanced settings. Language changes retain report bytes.
+- Read a frozen one-year, 5-minute backtest of a three-bar fractal entry with
+  EMA20/50/100 pullbacks on six symbols at four reward multiples. Choose the
+  direction and costs, type a position per trade (or a risk per trade with a
+  position limit), and the page recomputes return, maximum drawdown, volatility,
+  Sharpe, Sortino and Calmar from the frozen trades. The packaged reference holds
+  per-trade derived values only (stop distance, result in R, daily returns), with
+  no prices or volumes. These are offline backtest figures, not account results.
 - Measure daily market Beta with a predeclared 126- or 252-return OLS window.
   Compare high/low Beta, eligible-universe equal weight, 80% SPY/cash and 100%
   SPY over one common evaluation window, with next-open integer-share execution

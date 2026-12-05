@@ -362,6 +362,10 @@ def main() -> None:
         from hf_space.weekend_ui import render_weekend_page
         render_weekend_page(tr)
         return
+    if study == "fractal":
+        from hf_space.fractal_ema_ui import render_fractal_ema_page
+        render_fractal_ema_page(tr)
+        return
     if study == "premarket":
         from hf_space.premarket_ui import render_premarket_page
         render_premarket_page(tr)
@@ -391,7 +395,7 @@ def main() -> None:
         st.subheader(tr("选择研究专题", "Choose a Study"))
         ui.catalog(tr)
     else:
-        with st.expander(tr("全部八个研究专题", "All Eight Research Studies")):
+        with st.expander(tr("全部九个研究专题", "All Nine Research Studies")):
             ui.catalog(tr)
     st.divider()
     st.markdown("<div class='alpha-eyebrow'>01 · " + tr(*ui.STUDIES["ai"]["group"]) + "</div>", unsafe_allow_html=True)

@@ -5,12 +5,13 @@ from scripts import package_hf_space as package
 
 
 def test_reviewed_references_are_the_only_packaged_json_inputs():
-    # Two audited, hash-pinned derived summaries are authorized for publication; nothing else.
+    # Three audited, hash-pinned derived references are authorized for publication; nothing else.
     json_sources = [src for src, _ in package.SOURCES if src.endswith(".json")]
-    assert json_sources == [package.PUBLIC_PREMARKET_REFERENCE, package.PUBLIC_WEEKEND_REFERENCE]
+    assert json_sources == [package.PUBLIC_PREMARKET_REFERENCE, package.PUBLIC_WEEKEND_REFERENCE,
+                            package.PUBLIC_FRACTAL_EMA_REFERENCE]
     assert all(not src.startswith(("data/", "state/", "runs/")) for src, _ in package.SOURCES)
     assert not any(word in src for src, _ in package.SOURCES
-                   for word in ("collect_premarket", "build_premarket", "build_weekend", "collect_weekend", "scripts/research_"))
+                   for word in ("collect_premarket", "build_premarket", "build_weekend", "collect_weekend", "build_fractal", "scripts/research_"))
 
 
 def test_docker_context_admits_every_packaged_path_and_no_extra_paths():

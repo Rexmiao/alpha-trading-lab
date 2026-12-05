@@ -17,7 +17,7 @@ APP_URL = "https://alphalab.levyquant.ai/"
 PROJECT_URL = "https://huggingface.co/spaces/Rexymiao/alpha-trading-lab"
 HUB_URL = "https://levyquant.ai/"
 AI_ANCHOR = "ai-study"
-STUDY_ORDER = ("ai", "strategies", "intraday", "beta", "sr", "options", "premarket", "weekend")
+STUDY_ORDER = ("ai", "strategies", "intraday", "beta", "sr", "options", "premarket", "weekend", "fractal")
 
 # Badge kinds: real (observed history), frozen (frozen derived reference),
 # visitor (visitor-supplied file), teaching (synthetic / TOY), info (neutral).
@@ -96,6 +96,15 @@ STUDIES = {
                     "While US stocks are closed, can perps, stock tokens and index futures anticipate the next open? Compared against the Friday close, futures and the US overnight tape."),
         "badges": (("frozen", "冻结汇总统计", "Frozen aggregate statistics"),
                    ("info", "约 38 个周末 · 研究记录", "About 38 weekends · research record")),
+        "sidebar": False,
+    },
+    "fractal": {
+        "label": ("分型与 EMA 回调回测", "Fractal & EMA Pullback Backtest"),
+        "group": ("规则回测 · 日内", "Rule backtest · intraday"),
+        "summary": ("三根K线分型加 EMA20/50/100 回调的一年 5 分钟回测：比较四个盈亏比，输入自己的仓位，查看最大回撤与风险比率。",
+                    "A one-year 5-minute backtest of a three-bar fractal entry with EMA20/50/100 pullbacks: compare four reward multiples, type your own position size, and read drawdown and risk ratios."),
+        "badges": (("frozen", "冻结 moomoo 5 分钟派生结果", "Frozen moomoo 5-minute derived results"),
+                   ("info", "6 只标的 · 252 个交易日 · 非实时", "6 symbols · 252 sessions · not live")),
         "sidebar": False,
     },
 }
@@ -229,7 +238,7 @@ h2,h3{letter-spacing:-.01em}
 @property --alpha-n{syntax:"\\3C integer\\3E";inherits:false;initial-value:0}
 .alpha-count{--alpha-to:0;counter-reset:alpha var(--alpha-n);animation:alpha-count 1.6s cubic-bezier(.2,.7,.2,1) both .4s}
 .alpha-count::after{content:counter(alpha)}
-.alpha-count.n7{--alpha-to:7}.alpha-count.n250{--alpha-to:250}.alpha-count.n0{--alpha-to:0}
+.alpha-count.n7{--alpha-to:7}.alpha-count.n8{--alpha-to:8}.alpha-count.n9{--alpha-to:9}.alpha-count.n250{--alpha-to:250}.alpha-count.n0{--alpha-to:0}
 .alpha-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .st-key-alpha_hero_art{position:relative;animation:alpha-rise .9s ease both .2s}
 .alpha-art-wrap{position:relative;padding:1.4rem 0 1.2rem}
@@ -399,10 +408,10 @@ def hero(tr, title: str) -> None:
                         + "</div>", unsafe_allow_html=True)
             st.title(title)
             st.markdown("<div class='alpha-lede'>" + escape(tr(
-                "八个独立研究专题：日频 AI Alpha、日频与 5 分钟动量／趋势、Beta、支撑／阻力、期权结构、盘前涨幅后的开盘下探，以及周末休市期的外部市场读数。每个专题都标明数据来源、样本与限制；需要计算的专题只有点击运行才会计算。",
-                "Eight independent studies: daily AI alpha, daily and 5-minute momentum and trend, Beta, support and resistance, options structure, opening downside after premarket gains, and outside-market readings while US stocks are closed. Every study labels its data source, sample and limits; studies that compute do so only when you click Run."))
+                "九个独立研究专题：日频 AI Alpha、日频与 5 分钟动量／趋势、Beta、支撑／阻力、期权结构、盘前涨幅后的开盘下探、周末休市期的外部市场读数，以及分型与 EMA 回调规则的回测。每个专题都标明数据来源、样本与限制；需要计算的专题只有点击运行才会计算。",
+                "Nine independent studies: daily AI alpha, daily and 5-minute momentum and trend, Beta, support and resistance, options structure, opening downside after premarket gains, outside-market readings while US stocks are closed, and a backtest of a fractal and EMA pullback rule. Every study labels its data source, sample and limits; studies that compute do so only when you click Run."))
                 + "</div>", unsafe_allow_html=True)
-            stats = ((8, tr("个研究专题", "research studies")),
+            stats = ((len(STUDY_ORDER), tr("个研究专题", "research studies")),
                      (250, tr("个冻结盘前交易日", "frozen premarket sessions")),
                      (0, tr("个券商连接", "brokerage connections")))
             st.markdown("<div class='alpha-hero-stats'>" + "".join(
@@ -557,7 +566,7 @@ def header(tr, on_language_change, on_open_guide=None) -> None:
             st.markdown(
                 "<div class='alpha-brand'>" + _LOGO + "<div>"
                 "<div class='alpha-wordmark'>Alpha Trading <span>Lab</span></div>"
-                f"<div class='alpha-tagline'>{escape(tr('量化研究工作台 · 八个研究专题 · 仅研究与模拟，不连接券商', 'Quant research workbench · eight studies · research and simulation only, no brokerage'))}</div>"
+                f"<div class='alpha-tagline'>{escape(tr('量化研究工作台 · 九个研究专题 · 仅研究与模拟，不连接券商', 'Quant research workbench · nine studies · research and simulation only, no brokerage'))}</div>"
                 "</div></div>", unsafe_allow_html=True)
         with controls, st.container(horizontal=True, horizontal_alignment="right",
                                     vertical_alignment="center", gap="small", key="alpha_header_controls"):
@@ -582,10 +591,11 @@ def _open_study(study: str) -> None:
 
 
 def catalog(tr) -> None:
-    """Eight study cards; buttons only navigate, they never compute or fetch."""
+    """One card per study, three to a row; buttons only navigate, they never compute or fetch."""
     with st.container(key="alpha_catalog"):
-        for row in (STUDY_ORDER[:4], STUDY_ORDER[4:]):
-            columns = st.columns(4)
+        for start in range(0, len(STUDY_ORDER), 3):
+            row = STUDY_ORDER[start:start + 3]
+            columns = st.columns(3)
             for column, study in zip(columns, row):
                 info = STUDIES[study]
                 number = STUDY_ORDER.index(study) + 1
