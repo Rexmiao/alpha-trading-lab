@@ -430,7 +430,7 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 
 0.13.3发布记录：用户确认“推送上线”。提交`9c2c723`（父`1ad1100`），HF工作流46256816307与Pages工作流46256816303成功，Space `92f3af0`运行。公网：`alphalab.levyquant.ai`顶栏为EN（左、首访选中）｜中；`rexy.levyquant.ai/alpha-trading-lab/`为`main.js?v=6`，滑块EN在左，中文时`aria-checked="true"`，切回英文后为false、滑块在EN端，只写sessionStorage。
 
-## 0.14.0（本机完成，待发布）：分型与 EMA 回调回测研究页
+## 0.14.0（已发布）：分型与 EMA 回调回测研究页
 
 用户2026-12-05要求把“三根K线分型加 EMA20/50/100 回调”的回测也放进Alpha Lab（同一结果此前经用户同意已公开在个人站研究笔记 https://rexy.levyquant.ai/projects/fractal-ema-backtest/ ）。新增第九个研究专题“Fractal & EMA Pullback Backtest／分型与 EMA 回调回测”（`hf_space/fractal_ema.py`纯计算、`hf_space/fractal_ema_ui.py`页面），只读冻结资产`hf_space/assets/fractal_ema_reference.json`（约606KB，SHA256 `5a3b0c937f996f25bbd3ab5c92b349f519af4d03700610a8e05f5a8f35c54377`，打包器固定）。资产由`scripts/build_fractal_ema_reference.py`调用仓库外策略文件夹（`量化反思总结/策略代码/WilliamsFractalEMA`）的参考回测引擎生成；每笔已平仓交易只保留三类无量纲派生值：止损距离占入场价的百分比、以R计的结果、持仓期间每个交易日的收益率（未平仓日为当日收盘的毛收益，平仓日为扣成本后的净收益），另有交易日列表（YYYYMMDD）与各标的同期自身涨跌幅。不含价格、成交量、K线时间戳、本机路径或账户；生成器与测试都做字段与数值范围拒写检查。来源为moomoo官方CLI只读`history-kline`取得的前复权5分钟盘中K线（AAPL、MU、NVDA、QQQ、SPY、TSLA，2025-12-04至2026-12-04，各252个交易日），原始K线只在本机策略文件夹。
 
@@ -443,3 +443,5 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 首页与导航由八专题改为九专题：首屏文案与统计、目录卡片改为每行三张、顶栏标语、折叠目录标题；导航测试由8改为9。新增`tests/test_fractal_ema_ui.py`（资产固定哈希与字段范围、仓位换算的手算用例、冻结结果与已公开数字一致、中英文渲染与输入仓位后重算）。HF打包白名单与`.dockerignore`新增两个模块与资产；打包测试的公开JSON清单由两项改为三项。未做：按标的或盈亏比任意取值的现场回测、多空分别设置盈亏比、`docs/research/`目录条目（日报“研究”栏会读取，是否加入待用户决定）。
 
 本机验证（`state/space-venv`，Streamlit 1.67.0）：新增4项测试与导航、打包、周末页共21项通过；其余界面测试54项通过，`test_intraday_ui.py::test_snapshot_not_configured_is_friendly_and_cannot_train_or_fall_back`为既有失败（见0.12.1记录），`test_space_engine.py`一项为既有夹具错误。本机浏览器：九个入口、主要发现、账户视图下六张小图与指标表正常。
+
+0.14.0发布记录（2026-12-05）：按用户“把这个回测也放在Alpha Lab里面”的要求发布。提交`24a4dd3`以`9c2c723`为父提交快进推送main（只含本增量13个文件；`SPEC.md`同时带上此前未推送的0.13.3发布记录），HF工作流47574891593成功，Space revision `e1223d5`运行；远端`fractal_ema_reference.json`的SHA256与本机一致。公网`https://alphalab.levyquant.ai/`：首屏为九个专题、统计显示9；导航第九项打开本专题，标题与三张发现卡片正常（只做多含成本6/24、不计成本11、多空含成本3；19/24最佳仓位为0%）；切到账户视图后出现仓位输入框，六张小图共24条曲线和指标表正常，无报错。本次未在公网重验其他八个专题的既有验收基准与中文切换（中文渲染由测试覆盖）。本机打包器在Dropbox目录下报`Source changed while reading: LICENSE`，未生成本机发布包；线上打包由工作流在Linux上完成。
