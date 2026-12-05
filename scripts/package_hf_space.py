@@ -36,7 +36,7 @@ PUBLIC_WEEKEND_SHA256 = "19f068215719a85f126b2006d4dea0dc4a927c71a94956f4749bec8
 # result in R, percent return per trading day held), requested for Alpha Lab by the user on 2026-12-05.
 # Built by scripts/build_fractal_ema_reference.py; a rebuild needs a new audit and pin.
 PUBLIC_FRACTAL_EMA_REFERENCE = "hf_space/assets/fractal_ema_reference.json"
-PUBLIC_FRACTAL_EMA_SHA256 = "5a3b0c937f996f25bbd3ab5c92b349f519af4d03700610a8e05f5a8f35c54377"
+PUBLIC_FRACTAL_EMA_SHA256 = "efa6a177e1f431adda71b1d2cc4462d8aa7fddc8f05276e2f71e168f0c257a02"
 # Shared UI theme and server limits; Streamlit reads it from the working directory.
 STREAMLIT_CONFIG = ".streamlit/config.toml"
 STREAMLIT_CONFIG_TABLES = frozenset({"server", "browser", "theme"})

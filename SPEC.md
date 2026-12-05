@@ -432,7 +432,7 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 
 ## 0.14.0（已发布）：分型与 EMA 回调回测研究页
 
-用户2026-12-05要求把“三根K线分型加 EMA20/50/100 回调”的回测也放进Alpha Lab（同一结果此前经用户同意已公开在个人站研究笔记 https://rexy.levyquant.ai/projects/fractal-ema-backtest/ ）。新增第九个研究专题“Fractal & EMA Pullback Backtest／分型与 EMA 回调回测”（`hf_space/fractal_ema.py`纯计算、`hf_space/fractal_ema_ui.py`页面），只读冻结资产`hf_space/assets/fractal_ema_reference.json`（约606KB，SHA256 `5a3b0c937f996f25bbd3ab5c92b349f519af4d03700610a8e05f5a8f35c54377`，打包器固定）。资产由`scripts/build_fractal_ema_reference.py`调用仓库外策略文件夹（`量化反思总结/策略代码/WilliamsFractalEMA`）的参考回测引擎生成；每笔已平仓交易只保留三类无量纲派生值：止损距离占入场价的百分比、以R计的结果、持仓期间每个交易日的收益率（未平仓日为当日收盘的毛收益，平仓日为扣成本后的净收益），另有交易日列表（YYYYMMDD）与各标的同期自身涨跌幅。不含价格、成交量、K线时间戳、本机路径或账户；生成器与测试都做字段与数值范围拒写检查。来源为moomoo官方CLI只读`history-kline`取得的前复权5分钟盘中K线（AAPL、MU、NVDA、QQQ、SPY、TSLA，2025-12-04至2026-12-04，各252个交易日），原始K线只在本机策略文件夹。
+用户2026-12-05要求把“三根K线分型加 EMA20/50/100 回调”的回测也放进Alpha Lab（同一结果此前经用户同意已公开在个人站研究笔记 https://rexy.levyquant.ai/projects/fractal-ema-backtest/ ）。新增第九个研究专题“Fractal & EMA Pullback Backtest／分型与 EMA 回调回测”（`hf_space/fractal_ema.py`纯计算、`hf_space/fractal_ema_ui.py`页面），只读冻结资产`hf_space/assets/fractal_ema_reference.json`（约631KB，SHA256 `efa6a177e1f431adda71b1d2cc4462d8aa7fddc8f05276e2f71e168f0c257a02`，打包器固定）。资产由`scripts/build_fractal_ema_reference.py`调用仓库外策略文件夹（`量化反思总结/策略代码/WilliamsFractalEMA`）的参考回测引擎生成；每笔已平仓交易只保留三类无量纲派生值：止损距离占入场价的百分比、以R计的结果、持仓期间每个交易日的收益率（未平仓日为当日收盘的毛收益，平仓日为扣成本后的净收益），另有交易日列表（YYYYMMDD）与各标的同期自身涨跌幅。不含价格、成交量、K线时间戳、本机路径或账户；生成器与测试都做字段与数值范围拒写检查。来源为moomoo官方CLI只读`history-kline`取得的前复权5分钟盘中K线（AAPL、MU、NVDA、QQQ、SPY、TSLA，2025-12-04至2026-12-04，各252个交易日），原始K线只在本机策略文件夹。
 
 规则与假设：趋势（EMA20>EMA50>EMA100且收盘>EMA100，做空对称）、回调触及EMA20后的第一个三根K线分型为信号、分型确认后下一根开盘入场、止损为信号K线的EMA50（深回调用EMA100）且固定、止盈为实际成交价加盈亏比乘止损距离，多空共用同一盈亏比（1.5、2、3、5四档同时对比）。假设止损止盈按设定价成交、跳空按开盘价成交、可持仓过夜、数据结束时未平仓的不计；成本为每次成交2个基点。回测是离线研究，不是账户业绩。
 
@@ -447,3 +447,5 @@ HF新增数据审计、GEX情景、Max Pain计算器、实验设计四Tab；只�
 0.14.0发布记录（2026-12-05）：按用户“把这个回测也放在Alpha Lab里面”的要求发布。提交`24a4dd3`以`9c2c723`为父提交快进推送main（只含本增量13个文件；`SPEC.md`同时带上此前未推送的0.13.3发布记录），HF工作流47574891593成功，Space revision `e1223d5`运行；远端`fractal_ema_reference.json`的SHA256与本机一致。公网`https://alphalab.levyquant.ai/`：首屏为九个专题、统计显示9；导航第九项打开本专题，标题与三张发现卡片正常（只做多含成本6/24、不计成本11、多空含成本3；19/24最佳仓位为0%）；切到账户视图后出现仓位输入框，六张小图共24条曲线和指标表正常，无报错。本次未在公网重验其他八个专题的既有验收基准与中文切换（中文渲染由测试覆盖）。本机打包器在Dropbox目录下报`Source changed while reading: LICENSE`，未生成本机发布包；线上打包由工作流在Linux上完成。
 
 研究目录（2026-12-05）：用户确认“加进研究目录”。新增公开报告`docs/research/FRACTAL_EMA_BACKTEST.md`（只含派生统计），并在`docs/research/README.md`与`docs/research/index.json`各加一条（`id`为`fractal-ema-backtest`，状态`published`）。日报“研究”栏下次运行时会读到这一条。
+
+0.14.1（2026-12-05）：用户要求把Alpha Lab与个人站的数字统一。原因是冻结资产里每笔R由累计曲线（两位小数）相减得到，合计后与个人站差0.1（MU盈亏比1.5为+30.8对+30.9）。改为直接保存每笔R到四位小数，字段不变；资产重建后约631KB，SHA256 `efa6a177e1f431adda71b1d2cc4462d8aa7fddc8f05276e2f71e168f0c257a02`，打包器已更新固定哈希。与个人站数据文件逐项对比96个组合的交易次数、胜率、平均R、累计R与最大回撤，全部一致。账户口径的数字不受影响。研究目录报告的结果表同步重算。

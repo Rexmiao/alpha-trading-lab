@@ -31,13 +31,10 @@ def build(strategy_dir: Path) -> dict:
     for symbol, entry in data["symbols"].items():
         symbols[symbol] = {}
         for key, item in entry.items():
-            rows, previous = [], 0.0
-            if len(item["tr"]) != len(item["curve"]):
-                raise SystemExit(f"{symbol} {key}: trade rows and R curve differ in length")
-            for trade, (_, cumulative) in zip(item["tr"], item["curve"]):
-                rows.append([trade[0], round(cumulative - previous, 2)] + trade[1:])
-                previous = cumulative
-            symbols[symbol][key] = rows
+            if len(item["tr"]) != len(item["r"]):
+                raise SystemExit(f"{symbol} {key}: trade rows and R results differ in length")
+            # Four decimals of R, so that totals agree with the published figures to one decimal.
+            symbols[symbol][key] = [[trade[0], result] + trade[1:] for trade, result in zip(item["tr"], item["r"])]
     meta = data["meta"]
     return {
         "version": 1,
